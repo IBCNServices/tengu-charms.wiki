@@ -1,8 +1,8 @@
 ## Create Virtual Wall account and join Tengu project
 
-Tengu can setup experiments (models) on the iMinds Virtual Wall. To use this functionality, you need to [create a virtual wall account](https://authority.ilabt.iminds.be/). After creating the account, request to join [the Tengu project](https://www.wall2.ilabt.iminds.be/showproject.php3?pid=Tengu).
+Tengu can setup experiments (models) on the iMinds Virtual Wall. To use this functionality, you need to [create a virtual wall account](https://authority.ilabt.iminds.be/) and request access to the `tengu` project.  
 
-## Login into the web-ui
+## Tengu web-ui
 
 [Tengu's web-ui](http://tengu.intec.ugent.be/web-ui/) allows you to deploy models on the iMinds virtual wall.
 
@@ -12,11 +12,13 @@ Tengu can setup experiments (models) on the iMinds Virtual Wall. To use this fun
 4. Confirm the certificate request in the popup.
 5. Enter the passphrase of your virtual wall private key (should be the same as your virtual wall account password).
 
+After logging in, you can use the web-ui to create models.
+
 ## The hauchiwa
 
-The hauchiwa is a linux server that you can use to manage the cluster.
+Each model is managed by a Hauchiwa. You can manage the model manually by logging into the Hauchiwa using ssh (username: `ubuntu`).
 
-Show the real-time status of your cluster by running
+From the Hauchiwa, you can see the real-time status of the model by running the following command.
 
     watch juju status --format tabular
 
@@ -24,7 +26,7 @@ Show the real-time status of your cluster by running
 
 ### Get console access to the services
 
-Ssh to a service by running the following command **from your hauchiwa*.
+Ssh to a service by running the following command **from your hauchiwa**.
 
     # Run this from your hauchiwa
     juju ssh <service-name>/<unit-number>
