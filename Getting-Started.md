@@ -11,3 +11,33 @@ Tengu can setup experiments (models) on the iMinds Virtual Wall. To use this fun
 3. Click "download certificate" and login using your virtual wall account.
 4. Confirm the certificate request in the popup.
 5. Enter the passphrase of your virtual wall private key (should be the same as your virtual wall account password).
+
+## The hauchiwa
+
+The hauchiwa is a linux server that you can use to manage the cluster.
+
+Show the real-time status of your cluster by running
+
+    watch juju status --format tabular
+
+*exit using <kbd>ctrl</kbd>-<kbd>c</kbd>*
+
+### Get console access to the services
+
+Ssh to a service by running the following command **from your hauchiwa*.
+
+    # Run this from your hauchiwa
+    juju ssh <service-name>/<unit-number>
+
+Similarly, you can copy files using `juju scp`.
+
+### Get web access to the services
+
+All webservices connect to an internal network not accessible from the internet. You can connect to these services using the `openvpn` service. To connect, first copy the vpn to your hauchiwa.
+
+    # Run this from your hauchiwa
+    juju scp openvpn/0:~/client1.tgz .
+
+Then copy the config to your laptop *(for example by using `scp` from your laptop).*
+
+Install the [openvpn client](https://openvpn.net/index.php/open-source/downloads.html) and setup the vpn using the client config file. When connected to the VPN, you can surf to the services using their private ip address and port number (192.168.14.xxx:bbbb).
