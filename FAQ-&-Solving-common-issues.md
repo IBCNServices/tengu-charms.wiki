@@ -2,7 +2,7 @@
 
 #### ERROR cannot assign unit ... to machine: **Help!**
 
-```ERROR cannot assign unit ... to machine: cannot assign unit ... to new machine or container: cannot assign unit ... to new machine: use "juju add-machine ssh:[user@]<host>" to provision machines```
+    ERROR cannot assign unit ... to machine: cannot assign unit ... to new machine or container: cannot assign unit ... to new machine: use "juju add-machine ssh:[user@]<host>" to provision machines```
 
 This error tells you that Juju cannot find any more empty machines to deploy the units of a Charm to. Juju created the Charm, but cannot deploy it to any machines because no machine is empty. Tell Juju to deploy a unit into a container using `juju add-unit <service-name> --to lxc:<machine-number>`. For new charms use `juju deploy <charm-name> --to lxc:1`.
 
